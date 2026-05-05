@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>СОФ · Установочное собрание · 2025/26</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@200;300;400;500;700;800;900&family=Instrument+Serif:ital@0;1&family=Onest:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:   #F2ECDF;
+  --cream-2: #E8DFC9;
+  --cream-3: #DAD0BC;
+  --ink:     #0E0E0E;
+  --ink-2:   #1A1A1A;
+  --ink-3:   #2A2A28;
+  --hot:     #FF3D14;
+  --hot-2:   #FF7A4D;
+  --navy:    #0F2A4F;
+  --navy-2:  #1B3A6B;
+  --yellow:  #F2C84B;
+  --green:   #1E8765;
+  --display: 'Unbounded', sans-serif;
+  --serif:   'Instrument Serif', serif;
+  --body:    'Onest', sans-serif;
+  --mono:    'JetBrains Mono', monospace;
+  --ease:    cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  font-weight: 400;
+  overflow-x: hidden;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+::selection { background: var(--hot); color: var(--cream); }
+
+/* GRAIN */
+body::before {
+  content: '';
+  position: fixed; inset: 0;
+  pointer-events: none; z-index: 9999;
+  opacity: 0.05;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='2' stitchTiles='stitch'/></filter><rect width='220' height='220' filter='url(%23n)'/></svg>");
+}
+
+/* TOP BAR */
+.topbar {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 22px 36px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  mix-blend-mode: difference;
+  color: var(--cream);
+}
+.topbar__logo { display: flex; align-items: center; gap: 10px; }
+.topbar__dot {
+  width: 8px; height: 8px;
+  background: var(--hot);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+@keyframes pulse {
+  0%,100% { transform: scale(1); opacity: 1; }
+  50%     { transform: scale(1.5); opacity: 0.5; }
+}
+
+.progress {
+  position: fixed; top: 0; left: 0;
+  height: 2px;
+  background: var(--hot);
+  z-index: 200;
+  width: 0%;
+  transition: width 0.08s linear;
+}
+
+.indicator {
+  position: fixed;
+  right: 36px; bottom: 32px;
+  z-index: 100;
+  display: flex; align-items: baseline; gap: 6px;
+  font-family: var(--mono);
+  mix-blend-mode: difference;
+  color: var(--cream);
+}
+.indicator__num {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 16px;
+  letter-spacing: -0.02em;
+}
+.indicator__total { font-size: 11px; opacity: 0.6; letter-spacing: 0.1em; }
+
+.scrollhint {
+  position: fixed;
+  left: 36px; bottom: 32px;
+  z-index: 100;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  mix-blend-mode: difference;
+  color: var(--cream);
+  opacity: 0.7;
+  display: flex; align-items: center; gap: 10px;
+  transition: opacity 0.4s var(--ease);
+}
+.scrollhint.hide { opacity: 0; }
+.scrollhint__line {
+  width: 30px; height: 1px;
+  background: currentColor;
+  position: relative;
+  overflow: hidden;
+}
+.scrollhint__line::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: var(--hot);
+  animation: line 2s infinite;
+}
+@keyframes line {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* SECTIONS BASE */
+.sec {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 640px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+.sec__layer {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.sec__layer--content {
+  position: relative;
+  z-index: 5;
+  pointer-events: auto;
+  width: 100%;
+}
+.wrap {
+  width: 100%;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 56px;
+}
+
+.sec__num {
+  position: absolute;
+  font-family: var(--display);
+  font-weight: 200;
+  line-height: 0.82;
+  letter-spacing: -0.05em;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.tag::before {
+  content: '';
+  width: 28px; height: 1px;
+  background: currentColor;
+}
+
+/* reveal */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 1.1s var(--ease), transform 1.1s var(--ease);
+}
+[data-reveal].in { opacity: 1; transform: translateY(0); }
+[data-reveal-delay="1"] { transition-delay: 0.08s; }
+[data-reveal-delay="2"] { transition-delay: 0.16s; }
+[data-reveal-delay="3"] { transition-delay: 0.24s; }
+[data-reveal-delay="4"] { transition-delay: 0.32s; }
+[data-reveal-delay="5"] { transition-delay: 0.40s; }
+[data-reveal-delay="6"] { transition-delay: 0.48s; }
+[data-reveal-delay="7"] { transition-delay: 0.56s; }
+[data-reveal-delay="8"] { transition-delay: 0.64s; }
+
+/* ============ SECTION 1: STRUCTURE ============ */
+.s1 { background: var(--cream); }
+.s1 .sec__num {
+  bottom: -8vh; left: -2vw;
+  font-size: clamp(280px, 42vw, 640px);
+  color: var(--ink);
+  opacity: 0.045;
+}
+
+.s1__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 40px;
+  margin-bottom: 5vh;
+}
+.s1__title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(60px, 9.5vw, 156px);
+  line-height: 0.94;
+  letter-spacing: -0.05em;
+}
+.s1__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+  letter-spacing: -0.02em;
+}
+.s1__sub-title {
+  display: block;
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.5em;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: var(--ink-3);
+  margin-top: 0.16em;
+}
+.s1__sub-title em {
+  font-style: italic;
+  color: var(--hot);
+}
+.s1__subtitle {
+  max-width: 360px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+.s1__subtitle strong { color: var(--ink); font-weight: 600; }
+
+.s1__pillars {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1px;
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  position: relative;
+}
+.s1__pillar {
+  background: var(--cream);
+  padding: 22px 22px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 180px;
+  position: relative;
+  transition: background 0.5s var(--ease), color 0.5s var(--ease);
+}
+.s1__pillar:hover { background: var(--hot); color: var(--cream); }
+.s1__pillar:hover .s1__pillar-num { color: var(--cream); }
+.s1__pillar-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--ink-3);
+  transition: color 0.5s var(--ease);
+}
+.s1__pillar-name {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(22px, 2.4vw, 34px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.s1__pillar-name em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+}
+.s1__pillar-role {
+  font-size: 12px;
+  line-height: 1.45;
+  margin-top: 14px;
+  opacity: 0.7;
+}
+
+.s1__shapes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.s1__shape {
+  position: absolute;
+  border-radius: 50%;
+}
+.s1__shape--1 {
+  width: 12px; height: 12px;
+  background: var(--hot);
+  top: 18%; right: 14%;
+}
+.s1__shape--2 {
+  width: 6px; height: 6px;
+  background: var(--ink);
+  top: 32%; right: 28%;
+}
+.s1__shape--3 {
+  width: 24px; height: 24px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  bottom: 28%; left: 8%;
+}
+.s1__arrow {
+  position: absolute;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.4vw, 32px);
+  color: var(--hot);
+}
+.s1__arrow--1 { top: 14%; right: 8%; transform: rotate(15deg); }
+
+/* ============ SECTION 2: КУРАТОРЫ ============ */
+.s2 {
+  background: var(--ink);
+  color: var(--cream);
+}
+.s2 .sec__num {
+  top: -2vh; right: -2vw;
+  font-size: clamp(280px, 42vw, 640px);
+  color: var(--cream);
+  opacity: 0.05;
+}
+.s2 .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: 80px; align-items: center; }
+
+.s2__left .tag { color: var(--hot); margin-bottom: 28px; }
+.s2__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(60px, 9vw, 150px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  margin-bottom: 28px;
+}
+.s2__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+}
+.s2__lede {
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 540px;
+  color: var(--cream-3);
+  margin-bottom: 36px;
+}
+.s2__lede strong { color: var(--cream); font-weight: 600; }
+
+.s2__list { list-style: none; }
+.s2__list li {
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  align-items: baseline;
+  gap: 24px;
+  padding: 14px 0;
+  border-bottom: 1px solid rgba(242, 236, 223, 0.12);
+  font-size: 15px;
+}
+.s2__list li:last-child { border-bottom: none; }
+.s2__list .num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--hot);
+}
+.s2__list strong { font-weight: 600; }
+.s2__list em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--cream);
+}
+
+.s2__programs {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px dashed rgba(242, 236, 223, 0.22);
+}
+.s2__programs-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--hot);
+  margin-bottom: 14px;
+}
+.s2__programs-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+.s2__program {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-right: 10px;
+}
+.s2__program-num {
+  font-family: var(--serif);
+  font-style: italic;
+  color: var(--hot);
+  font-size: 18px;
+  line-height: 1;
+}
+.s2__program-name {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 13px;
+  letter-spacing: -0.01em;
+  line-height: 1.18;
+}
+
+.s2__quote {
+  position: relative;
+  padding: 60px 50px;
+  border: 1px solid rgba(242, 236, 223, 0.2);
+  background: rgba(255, 255, 255, 0.02);
+}
+.s2__quote::before {
+  content: '“';
+  position: absolute;
+  top: -40px; left: 30px;
+  font-family: var(--serif);
+  font-size: 200px;
+  line-height: 1;
+  color: var(--hot);
+}
+.s2__quote-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.25;
+  margin-bottom: 28px;
+}
+.s2__quote-author {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cream-3);
+}
+
+/* ============ SECTION 3: МЕДИЙЩИКИ ============ */
+.s3 {
+  background: var(--cream);
+  color: var(--ink);
+}
+.s3 .sec__num {
+  bottom: -10vh; right: 2vw;
+  font-size: clamp(280px, 42vw, 640px);
+  color: var(--hot);
+  opacity: 0.18;
+}
+
+.s3 .wrap { display: grid; grid-template-columns: 1fr 0.85fr; gap: 70px; align-items: center; }
+
+.s3__left .tag { color: var(--hot); margin-bottom: 28px; }
+.s3__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(54px, 8.5vw, 140px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  margin-bottom: 28px;
+}
+.s3__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+}
+.s3__lede {
+  font-size: 18px;
+  line-height: 1.55;
+  max-width: 520px;
+  color: var(--ink-3);
+  margin-bottom: 36px;
+}
+.s3__lede strong { color: var(--ink); font-weight: 600; }
+
+.s3__skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 10px;
+}
+.s3__skill {
+  padding: 8px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  transition: all 0.3s var(--ease);
+}
+.s3__skill:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+.s3__skill--hot { background: var(--hot); color: var(--cream); border-color: var(--hot); }
+
+.s3__camera {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  width: 100%;
+  max-width: 480px;
+  margin-left: auto;
+  background: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.s3__cross {
+  position: absolute;
+  width: 32px; height: 32px;
+  border: 1px solid var(--cream);
+}
+.s3__cross::before, .s3__cross::after {
+  content: ''; position: absolute;
+  background: var(--cream);
+}
+.s3__cross::before { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+.s3__cross::after { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+.s3__cross--tl { top: 24px; left: 24px; }
+.s3__cross--tr { top: 24px; right: 24px; }
+.s3__cross--bl { bottom: 24px; left: 24px; }
+.s3__cross--br { bottom: 24px; right: 24px; }
+
+.s3__lens {
+  width: 56%; aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--cream);
+  position: relative;
+  display: flex; align-items: center; justify-content: center;
+  animation: rec-rotate 18s linear infinite;
+}
+@keyframes rec-rotate {
+  to { transform: rotate(360deg); }
+}
+.s3__lens::before, .s3__lens::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid var(--cream);
+}
+.s3__lens::before { inset: 8%; }
+.s3__lens::after { inset: 22%; background: var(--hot); border-color: var(--hot); }
+
+.s3__rec {
+  position: absolute;
+  top: 24px; left: 50%;
+  transform: translateX(-50%);
+  display: flex; align-items: center; gap: 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: var(--cream);
+}
+.s3__rec-dot {
+  width: 8px; height: 8px;
+  background: var(--hot);
+  border-radius: 50%;
+  animation: pulse 1.4s infinite;
+}
+.s3__time {
+  position: absolute;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--cream);
+}
+
+.s3__ticker {
+  position: absolute;
+  bottom: 40px;
+  left: 0; right: 0;
+  overflow: hidden;
+  display: flex;
+  pointer-events: none;
+  z-index: 4;
+}
+.s3__ticker-track {
+  display: flex;
+  gap: 40px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(48px, 7vw, 120px);
+  line-height: 1;
+  white-space: nowrap;
+  animation: ticker 30s linear infinite;
+  color: var(--hot);
+  opacity: 0.16;
+  letter-spacing: -0.04em;
+}
+@keyframes ticker {
+  to { transform: translateX(-50%); }
+}
+
+/* ============ SECTION 4: ОРГАНИЗАТОРЫ ============ */
+.s4 {
+  background: var(--cream-2);
+  color: var(--ink);
+}
+.s4 .sec__num {
+  top: 4vh; left: 2vw;
+  font-size: clamp(280px, 42vw, 640px);
+  color: var(--ink);
+  opacity: 0.04;
+}
+
+.s4 .wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+
+.s4__left .tag { color: var(--hot); margin-bottom: 28px; }
+.s4__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(48px, 7.6vw, 130px);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  margin-bottom: 32px;
+}
+.s4__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+}
+.s4__lede {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 480px;
+  color: var(--ink-3);
+  margin-bottom: 30px;
+}
+.s4__metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  border-top: 1px solid var(--ink);
+  padding-top: 24px;
+  max-width: 540px;
+}
+.s4__metric-num {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(32px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.s4__metric-num em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+}
+.s4__metric-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  margin-top: 8px;
+}
+
+.s4__calendar {
+  position: relative;
+  background: var(--cream);
+  border: 1px solid var(--ink);
+  padding: 24px;
+}
+.s4__cal-head {
+  display: flex; justify-content: space-between; align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ink);
+}
+.s4__cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+.s4__cal-day {
+  aspect-ratio: 1;
+  border: 1px solid var(--cream-3);
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 6px;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-3);
+  position: relative;
+  transition: all 0.3s var(--ease);
+}
+.s4__cal-day--event {
+  background: var(--hot);
+  color: var(--cream);
+  border-color: var(--hot);
+  font-weight: 600;
+}
+.s4__cal-day--event::after {
+  content: '';
+  position: absolute;
+  bottom: 6px; right: 6px;
+  width: 6px; height: 6px;
+  background: var(--cream);
+  border-radius: 50%;
+}
+.s4__cal-day--today {
+  background: var(--ink);
+  color: var(--cream);
+  border-color: var(--ink);
+}
+
+.s4__cal-events {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid var(--cream-3);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.s4__cal-event {
+  display: grid;
+  grid-template-columns: 80px 1fr auto;
+  gap: 16px;
+  font-size: 13px;
+  align-items: baseline;
+  padding: 6px 0;
+}
+.s4__cal-event-date {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hot);
+}
+.s4__cal-event-name {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+}
+.s4__cal-event-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--ink-3);
+}
+
+/* ============ SECTION 5: РУБРИКИ ============ */
+.s5 {
+  background: var(--cream);
+  color: var(--ink);
+}
+.s5 .sec__num {
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: clamp(360px, 56vw, 820px);
+  color: var(--ink);
+  opacity: 0.035;
+}
+
+.s5__head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 40px;
+  margin-bottom: 5vh;
+}
+.s5__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(54px, 8vw, 130px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  max-width: 80%;
+}
+.s5__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+}
+.s5__head-meta {
+  text-align: right;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  max-width: 280px;
+}
+.s5__head-meta strong { color: var(--ink); font-weight: 600; }
+
+.s5__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.s5__card {
+  background: var(--cream-2);
+  border: 1px solid var(--ink);
+  padding: 32px 28px;
+  min-height: 360px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: all 0.4s var(--ease);
+  cursor: default;
+}
+.s5__card:nth-child(2) { transform: translateY(28px); }
+.s5__card:nth-child(3) { transform: translateY(-14px); }
+
+.s5__card:hover {
+  background: var(--ink);
+  color: var(--cream);
+  transform: translateY(-12px) !important;
+}
+.s5__card:hover .s5__card-num,
+.s5__card:hover .s5__card-meta { color: var(--hot); }
+
+.s5__card-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--ink-3);
+  margin-bottom: 24px;
+  display: flex;
+  justify-content: space-between;
+}
+.s5__card-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(22px, 2.1vw, 32px);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.s5__card-name em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+}
+.s5__card-desc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-3);
+}
+.s5__card:hover .s5__card-desc { color: var(--cream-3); }
+.s5__card-meta {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+  margin-top: 24px;
+}
+
+/* ============ SECTION 6: РИЛСЫ ============ */
+.s6 {
+  background: var(--hot);
+  color: var(--cream);
+}
+.s6 .sec__num {
+  bottom: -8vh; left: -3vw;
+  font-size: clamp(280px, 44vw, 680px);
+  color: var(--cream);
+  opacity: 0.12;
+}
+
+.s6 .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 80px; align-items: center; }
+
+.s6__left .tag { color: var(--cream); margin-bottom: 28px; }
+.s6__title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(64px, 11vw, 180px);
+  line-height: 0.84;
+  letter-spacing: -0.05em;
+  margin-bottom: 32px;
+}
+.s6__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.s6__lede {
+  font-size: 18px;
+  line-height: 1.5;
+  max-width: 480px;
+  margin-bottom: 36px;
+}
+.s6__lede strong { font-weight: 700; }
+
+.s6__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  border-top: 1px solid rgba(242, 236, 223, 0.3);
+  padding-top: 26px;
+  max-width: 540px;
+}
+.s6__stat-num {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(36px, 4.6vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.s6__stat-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+
+.s6__phones {
+  position: relative;
+  height: 540px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.s6__phone {
+  position: absolute;
+  width: 220px;
+  aspect-ratio: 9 / 19.5;
+  background: var(--ink);
+  border-radius: 28px;
+  border: 4px solid var(--ink);
+  box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.s6__phone--1 {
+  transform: translateX(-90px) translateY(-20px) rotate(-8deg);
+  background: linear-gradient(150deg, #1A1A1A 0%, #FF7A4D 100%);
+  z-index: 2;
+}
+.s6__phone--2 {
+  transform: translateX(0) translateY(20px) rotate(2deg);
+  background: linear-gradient(140deg, #FF3D14 0%, #1A1A1A 100%);
+  z-index: 3;
+}
+.s6__phone--3 {
+  transform: translateX(90px) translateY(-30px) rotate(8deg);
+  background: linear-gradient(160deg, #F2C84B 0%, #1A1A1A 100%);
+  z-index: 1;
+}
+
+.s6__phone-notch {
+  position: absolute;
+  top: 8px; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 18px;
+  background: var(--ink);
+  border-radius: 12px;
+  z-index: 5;
+}
+
+.s6__phone-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+  color: var(--cream);
+}
+.s6__phone-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  opacity: 0.85;
+}
+.s6__phone-text {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  margin-bottom: 14px;
+}
+.s6__phone-stats {
+  display: flex;
+  gap: 14px;
+  font-family: var(--mono);
+  font-size: 11px;
+  opacity: 0.9;
+}
+.s6__phone-stat {
+  display: flex; align-items: center; gap: 4px;
+}
+
+.s6__hashtags {
+  position: absolute;
+  bottom: 6vh;
+  left: 0; right: 0;
+  display: flex;
+  gap: 16px;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: -0.01em;
+  flex-wrap: wrap;
+  pointer-events: none;
+  z-index: 4;
+}
+.s6__hashtag {
+  background: var(--ink);
+  color: var(--cream);
+  padding: 6px 14px;
+  border-radius: 100px;
+}
+
+/* ============ SECTION 7: НОВЫЕ ДОЛЖНОСТИ ============ */
+.s7 {
+  background: var(--cream);
+  color: var(--ink);
+}
+.s7 .sec__num {
+  top: -4vh; right: -2vw;
+  font-size: clamp(280px, 42vw, 640px);
+  color: var(--hot);
+  opacity: 0.18;
+}
+
+.s7__head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 40px;
+  margin-bottom: 5vh;
+}
+.s7__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(48px, 7vw, 110px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  max-width: 70%;
+}
+.s7__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+}
+.s7__head-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-3);
+  max-width: 320px;
+  text-align: right;
+}
+.s7__head-text strong { color: var(--ink); font-weight: 600; }
+
+.s7__roles {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+.s7__role {
+  background: var(--cream);
+  border: 1px solid var(--ink);
+  padding: 24px 18px;
+  min-height: 320px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  transition: all 0.4s var(--ease);
+  overflow: hidden;
+}
+.s7__role:hover {
+  background: var(--ink);
+  color: var(--cream);
+}
+.s7__role:hover .s7__role-num,
+.s7__role:hover .s7__role-tag { color: var(--hot); }
+.s7__role:hover .s7__role-icon { stroke: var(--hot); }
+
+.s7__role-icon {
+  width: 44px; height: 44px;
+  margin-bottom: 22px;
+  stroke: var(--ink);
+  stroke-width: 1.4;
+  fill: none;
+  transition: stroke 0.4s var(--ease);
+}
+.s7__role-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--ink-3);
+  margin-bottom: 14px;
+}
+.s7__role-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 12px;
+}
+.s7__role-name em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+}
+.s7__role-desc {
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-3);
+  margin-bottom: 18px;
+  flex: 1;
+}
+.s7__role:hover .s7__role-desc { color: var(--cream-3); }
+.s7__role-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--ink-3);
+  margin-top: auto;
+}
+
+/* ============ SECTION 8: СМЕТА ============ */
+.s8 {
+  background: var(--navy);
+  color: var(--cream);
+}
+.s8 .sec__num {
+  bottom: -6vh; left: -2vw;
+  font-size: clamp(280px, 42vw, 640px);
+  color: var(--cream);
+  opacity: 0.06;
+}
+
+.s8 .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: center; }
+
+.s8__left .tag { color: var(--hot-2); margin-bottom: 28px; }
+.s8__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(54px, 8vw, 130px);
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  margin-bottom: 32px;
+}
+.s8__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot-2);
+}
+.s8__total {
+  border-top: 1px solid rgba(242, 236, 223, 0.25);
+  border-bottom: 1px solid rgba(242, 236, 223, 0.25);
+  padding: 22px 0;
+  margin-bottom: 24px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 20px;
+  align-items: baseline;
+}
+.s8__total-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  opacity: 0.7;
+}
+.s8__total-num {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  text-align: right;
+}
+.s8__total-num em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot-2);
+}
+.s8__note {
+  font-size: 14px;
+  line-height: 1.55;
+  opacity: 0.7;
+  max-width: 460px;
+}
+
+.s8__bars { display: flex; flex-direction: column; gap: 18px; }
+.s8__bar {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.s8__bar-head {
+  display: flex; justify-content: space-between;
+  font-size: 14px;
+}
+.s8__bar-name {
+  font-family: var(--display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+.s8__bar-name em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+}
+.s8__bar-val {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.05em;
+}
+.s8__bar-val strong { color: var(--hot-2); font-weight: 500; }
+.s8__bar-track {
+  height: 6px;
+  background: rgba(242, 236, 223, 0.12);
+  position: relative;
+  overflow: hidden;
+}
+.s8__bar-fill {
+  position: absolute;
+  top: 0; left: 0; bottom: 0;
+  background: var(--hot-2);
+  width: 0;
+  transition: width 1.6s var(--ease);
+  transition-delay: 0.3s;
+}
+.s8__bar.in .s8__bar-fill { width: var(--w); }
+
+/* ============ SECTION 9: ЦЕЛИ ============ */
+.s9 {
+  background: var(--cream);
+  color: var(--ink);
+}
+.s9 .sec__num {
+  top: -4vh; right: -2vw;
+  font-size: clamp(280px, 42vw, 640px);
+  color: var(--ink);
+  opacity: 0.04;
+}
+
+.s9 .wrap { display: grid; grid-template-columns: 1fr 1.1fr; gap: 80px; align-items: center; }
+
+.s9__left .tag { color: var(--hot); margin-bottom: 28px; }
+.s9__title {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(54px, 8vw, 130px);
+  line-height: 0.86;
+  letter-spacing: -0.04em;
+  margin-bottom: 32px;
+}
+.s9__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+}
+.s9__lede {
+  font-size: 17px;
+  line-height: 1.55;
+  max-width: 460px;
+  color: var(--ink-3);
+}
+.s9__lede em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--ink);
+}
+
+.s9__goals { display: flex; flex-direction: column; gap: 4px; }
+.s9__goal {
+  display: grid;
+  grid-template-columns: 60px 1fr auto;
+  gap: 24px;
+  align-items: center;
+  padding: 20px 8px;
+  border-bottom: 1px solid var(--cream-3);
+  transition: all 0.3s var(--ease);
+  position: relative;
+}
+.s9__goal:hover {
+  padding-left: 20px;
+}
+.s9__goal:hover .s9__goal-name { color: var(--hot); }
+.s9__goal:last-child { border-bottom: none; }
+
+.s9__goal-num {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: var(--hot);
+}
+.s9__goal-name {
+  font-family: var(--display);
+  font-weight: 500;
+  font-size: clamp(16px, 1.4vw, 20px);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  transition: color 0.3s var(--ease);
+}
+.s9__goal-name em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+}
+.s9__goal-deadline {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.s9__goal-check {
+  width: 18px; height: 18px;
+  border: 1px solid var(--ink);
+  position: relative;
+  flex-shrink: 0;
+}
+.s9__goal-check--done::after {
+  content: '';
+  position: absolute;
+  inset: 3px;
+  background: var(--hot);
+}
+
+/* ============ SECTION 10: FINALE ============ */
+.s10 {
+  background: var(--ink);
+  color: var(--cream);
+  position: relative;
+}
+.s10 .sec__num { display: none; }
+
+.s10__bg {
+  position: absolute; inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.s10__sun {
+  position: absolute;
+  bottom: -50%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: 100vw;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--hot) 0%, var(--hot) 30%, transparent 70%);
+  opacity: 0.7;
+}
+.s10__rays {
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-conic-gradient(
+      from 0deg at 50% 100%,
+      transparent 0deg,
+      transparent 12deg,
+      rgba(242, 236, 223, 0.06) 12deg,
+      rgba(242, 236, 223, 0.06) 14deg
+    );
+}
+
+.s10 .wrap {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  height: 100%;
+  padding-top: 60px;
+}
+
+.s10__tag {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--hot-2);
+  margin-bottom: 32px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.s10__tag::before, .s10__tag::after {
+  content: '';
+  width: 40px; height: 1px;
+  background: currentColor;
+}
+
+.s10__title {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(80px, 18vw, 320px);
+  line-height: 0.86;
+  letter-spacing: -0.06em;
+  margin-bottom: 30px;
+  position: relative;
+}
+.s10__title em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--hot);
+}
+
+.s10__strike {
+  display: inline-block;
+  position: relative;
+}
+.s10__strike::after {
+  content: '';
+  position: absolute;
+  left: -2%; right: -2%;
+  top: 52%;
+  height: 8px;
+  background: var(--hot);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: strike 1.2s var(--ease) forwards;
+  animation-delay: 0.6s;
+}
+.s10.in .s10__strike::after { animation-name: strike; }
+@keyframes strike {
+  to { transform: scaleX(1); }
+}
+
+.s10__sub {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(20px, 2.4vw, 32px);
+  line-height: 1.3;
+  max-width: 720px;
+  margin-bottom: 60px;
+  color: var(--cream-2);
+}
+
+.s10__credits {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream-3);
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.s10__credits-dot {
+  width: 4px; height: 4px;
+  background: var(--hot);
+  border-radius: 50%;
+}
+
+.s10__corner {
+  position: absolute;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--cream-3);
+  z-index: 6;
+}
+.s10__corner--tl { top: 80px; left: 36px; }
+.s10__corner--tr { top: 80px; right: 36px; }
+.s10__corner--bl { bottom: 80px; left: 36px; }
+.s10__corner--br { bottom: 80px; right: 36px; }
+
+/* ============ RESPONSIVE ============ */
+@media (max-width: 1100px) {
+  .wrap { padding: 0 32px; }
+  .sec { min-height: 800px; }
+  .s2 .wrap, .s3 .wrap, .s4 .wrap,
+  .s6 .wrap, .s8 .wrap, .s9 .wrap {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .s1__pillars { grid-template-columns: repeat(2, 1fr); }
+  .s5__cards { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .s5__card:nth-child(n) { transform: translateY(0); }
+  .s7__roles { grid-template-columns: repeat(2, 1fr); }
+  .s4__metrics, .s6__stats { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .s3__camera { max-width: 360px; margin: 0 auto; }
+  .s6__phones { height: 380px; }
+  .s6__phone { width: 160px; }
+  .s10__corner--tl, .s10__corner--tr { top: 60px; }
+  .s10__corner--bl, .s10__corner--br { bottom: 60px; }
+}
+@media (max-width: 640px) {
+  .wrap { padding: 0 22px; }
+  .topbar { padding: 16px 22px; font-size: 9px; }
+  .indicator { right: 22px; bottom: 22px; }
+  .scrollhint { left: 22px; bottom: 22px; }
+  .s1__head, .s5__head, .s7__head { flex-direction: column; align-items: flex-start; }
+  .s5__head-meta, .s7__head-text { text-align: left; }
+  .s1__pillars { grid-template-columns: 1fr; }
+  .s5__cards, .s7__roles { grid-template-columns: 1fr; }
+  .s2__quote { padding: 40px 28px; }
+  .s2__quote::before { font-size: 140px; }
+  .s10__corner { display: none; }
+}
+
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+<header class="topbar">
+  <div class="topbar__logo">
+    <div class="topbar__dot"></div>
+    <span>СОФ · ФАКУЛЬТЕТ А</span>
+  </div>
+  <div>УСТАНОВОЧНОЕ · 2025/26</div>
+</header>
+
+<div class="indicator">
+  <span class="indicator__num" id="indicatorNum">01</span>
+  <span class="indicator__total">/ 09</span>
+</div>
+
+<div class="scrollhint" id="scrollhint">
+  <span>скролл</span>
+  <span class="scrollhint__line"></span>
+</div>
+
+
+<!-- ===================== 1. STRUCTURE ===================== -->
+<section class="sec s1" data-section="1">
+  <div class="sec__num">01</div>
+
+  <div class="sec__layer s1__shapes" data-speed="0.25">
+    <div class="s1__shape s1__shape--1"></div>
+    <div class="s1__shape s1__shape--2"></div>
+    <div class="s1__shape s1__shape--3"></div>
+    <div class="s1__arrow s1__arrow--1">↘ старт</div>
+  </div>
+
+  <div class="sec__layer sec__layer--content">
+    <div class="wrap">
+      <div class="s1__head">
+        <h1 class="s1__title" data-reveal>
+          СОФ <em>А</em>
+          <span class="s1__sub-title">Установочное <em>собрание</em></span>
+        </h1>
+        <div class="s1__subtitle" data-reveal data-reveal-delay="2">
+          <strong>Совет обучающихся факультета А.</strong> Знакомимся, расставляем роли, договариваемся о ритме на учебный год 2025/26.
+        </div>
+      </div>
+
+      <div class="s1__pillars" data-reveal data-reveal-delay="3">
+        <div class="s1__pillar">
+          <div class="s1__pillar-num">01</div>
+          <div>
+            <div class="s1__pillar-name">Кура<em>торы</em></div>
+            <div class="s1__pillar-role">Связь с потоком, адаптация, поддержка</div>
+          </div>
+        </div>
+        <div class="s1__pillar">
+          <div class="s1__pillar-num">02</div>
+          <div>
+            <div class="s1__pillar-name">Ста<em>росты</em></div>
+            <div class="s1__pillar-role">Группа, информация, обратная связь</div>
+          </div>
+        </div>
+        <div class="s1__pillar">
+          <div class="s1__pillar-num">03</div>
+          <div>
+            <div class="s1__pillar-name">Меди<em>йщики</em></div>
+            <div class="s1__pillar-role">Контент, соцсети, бренд факультета</div>
+          </div>
+        </div>
+        <div class="s1__pillar">
+          <div class="s1__pillar-num">04</div>
+          <div>
+            <div class="s1__pillar-name">Орга<em>низаторы</em></div>
+            <div class="s1__pillar-role">События, логистика, исполнение</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== 2. КУРАТОРЫ ===================== -->
+<section class="sec s2" data-section="2">
+  <div class="sec__num">02</div>
+
+  <div class="sec__layer" data-speed="0.3" style="opacity: 0.5;">
+    <svg width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" fill="none">
+      <circle cx="200" cy="200" r="3" fill="#FF3D14"/>
+      <circle cx="1200" cy="700" r="3" fill="#FF3D14"/>
+      <circle cx="900" cy="180" r="2" fill="#F2ECDF" opacity="0.5"/>
+      <circle cx="320" cy="660" r="2" fill="#F2ECDF" opacity="0.5"/>
+      <line x1="200" y1="200" x2="900" y2="180" stroke="#F2ECDF" stroke-opacity="0.1" stroke-dasharray="2,4"/>
+      <line x1="200" y1="200" x2="320" y2="660" stroke="#F2ECDF" stroke-opacity="0.1" stroke-dasharray="2,4"/>
+      <line x1="900" y1="180" x2="1200" y2="700" stroke="#F2ECDF" stroke-opacity="0.1" stroke-dasharray="2,4"/>
+      <line x1="320" y1="660" x2="1200" y2="700" stroke="#F2ECDF" stroke-opacity="0.1" stroke-dasharray="2,4"/>
+    </svg>
+  </div>
+
+  <div class="sec__layer sec__layer--content">
+    <div class="wrap">
+      <div class="s2__left">
+        <div class="tag" data-reveal>02 — РОЛЬ ПЕРВАЯ</div>
+        <h2 class="s2__title" data-reveal data-reveal-delay="1">
+          Кура<em>торы</em>
+        </h2>
+        <p class="s2__lede" data-reveal data-reveal-delay="2">
+          Это <strong>глаза и руки совета внутри потока.</strong> Те, кто первыми встречает первокурсников и последними уходят из учебной части. Связующее звено между активом и обычной студенческой жизнью.
+        </p>
+        <ul class="s2__list" data-reveal data-reveal-delay="3">
+          <li>
+            <span class="num">01</span>
+            <div><strong>Адаптация</strong> новых студентов с первого дня</div>
+          </li>
+          <li>
+            <span class="num">02</span>
+            <div><strong>Канал обратной связи</strong> к деканату и совету</div>
+          </li>
+          <li>
+            <span class="num">03</span>
+            <div><strong>Поддержка</strong> в учёбе, быту и <em>любых</em> ситуациях</div>
+          </li>
+          <li>
+            <span class="num">04</span>
+            <div><strong>Сопровождение</strong> мероприятий внутри своего курса</div>
+          </li>
+        </ul>
+
+        <div class="s2__programs" data-reveal data-reveal-delay="4">
+          <div class="s2__programs-label">программа года</div>
+          <div class="s2__programs-row">
+            <div class="s2__program">
+              <span class="s2__program-num">→</span>
+              <span class="s2__program-name">Школа кураторов</span>
+            </div>
+            <div class="s2__program">
+              <span class="s2__program-num">→</span>
+              <span class="s2__program-name">Работа летом</span>
+            </div>
+            <div class="s2__program">
+              <span class="s2__program-num">→</span>
+              <span class="s2__program-name">СтудБум</span>
+            </div>
+            <div class="s2__program">
+              <span class="s2__program-num">→</span>
+              <span class="s2__program-name">Помощь в&nbsp;1&nbsp;семестре</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s2__right" data-reveal data-reveal-delay="4">
+        <div class="s2__quote">
+          <div class="s2__quote-text">
+            Куратор — это не должность, а позиция. Если ты замечаешь, что человеку плохо, и подходишь сам — ты уже работаешь.
+          </div>
+          <div class="s2__quote-author">— Принцип работы кураторов СОФ</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== 3. МЕДИЙЩИКИ ===================== -->
+<section class="sec s3" data-section="3">
+  <div class="sec__num">03</div>
+
+  <div class="sec__layer" data-speed="0.4">
+    <div class="s3__ticker">
+      <div class="s3__ticker-track">
+        <span>МЕДИА · MEDIA · КАДР · СНЯТО · ВЫПУСК · ROLL · MEDIA · КАДР · СНЯТО ·&nbsp;</span>
+        <span>МЕДИА · MEDIA · КАДР · СНЯТО · ВЫПУСК · ROLL · MEDIA · КАДР · СНЯТО ·&nbsp;</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec__layer sec__layer--content">
+    <div class="wrap">
+      <div class="s3__left">
+        <div class="tag" data-reveal>03 — РОЛЬ ВТОРАЯ</div>
+        <h2 class="s3__title" data-reveal data-reveal-delay="1">
+          Меди<em>йщики</em>
+        </h2>
+        <p class="s3__lede" data-reveal data-reveal-delay="2">
+          <strong>Голос и лицо факультета.</strong> Если событие не сняли — его не было. Команда, которая превращает повседневность в историю: фото, видео, тексты, дизайн, SMM.
+        </p>
+        <div class="s3__skills" data-reveal data-reveal-delay="3">
+          <span class="s3__skill s3__skill--hot">SMM</span>
+          <span class="s3__skill">Фото</span>
+          <span class="s3__skill">Видео</span>
+          <span class="s3__skill s3__skill--hot">Монтаж</span>
+          <span class="s3__skill">Дизайн</span>
+          <span class="s3__skill">Копирайт</span>
+          <span class="s3__skill">Аналитика</span>
+          <span class="s3__skill s3__skill--hot">Reels &amp; Shorts</span>
+          <span class="s3__skill">Stories</span>
+          <span class="s3__skill">Идентика</span>
+        </div>
+      </div>
+
+      <div class="s3__right" data-reveal data-reveal-delay="2">
+        <div class="s3__camera">
+          <div class="s3__cross s3__cross--tl"></div>
+          <div class="s3__cross s3__cross--tr"></div>
+          <div class="s3__cross s3__cross--bl"></div>
+          <div class="s3__cross s3__cross--br"></div>
+          <div class="s3__rec">
+            <span class="s3__rec-dot"></span>
+            <span>REC · 1080×1920</span>
+          </div>
+          <div class="s3__lens"></div>
+          <div class="s3__time">00:14:32 · F2.8 · ISO 400</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== 4. ОРГАНИЗАТОРЫ ===================== -->
+<section class="sec s4" data-section="4">
+  <div class="sec__num">04</div>
+
+  <div class="sec__layer" data-speed="0.3">
+    <svg width="100%" height="100%" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" style="opacity: 0.5;">
+      <circle cx="80" cy="200" r="40" fill="none" stroke="#0E0E0E" stroke-width="1" stroke-dasharray="3,5"/>
+      <circle cx="1340" cy="600" r="60" fill="none" stroke="#0E0E0E" stroke-width="1" stroke-dasharray="3,5"/>
+    </svg>
+  </div>
+
+  <div class="sec__layer sec__layer--content">
+    <div class="wrap">
+      <div class="s4__left">
+        <div class="tag" data-reveal>04 — РОЛЬ ТРЕТЬЯ</div>
+        <h2 class="s4__title" data-reveal data-reveal-delay="1">
+          Орга<em>низаторы</em>
+        </h2>
+        <p class="s4__lede" data-reveal data-reveal-delay="2">
+          Если что-то происходит на факультете — мы за этим стоим. Концепция, площадка, тайминг, люди, бюджет, риски. <em style="font-family: var(--serif); font-style: italic;">Двигатель событий.</em>
+        </p>
+        <div class="s4__metrics" data-reveal data-reveal-delay="3">
+          <div>
+            <div class="s4__metric-num">12<em>+</em></div>
+            <div class="s4__metric-label">событий<br>в год</div>
+          </div>
+          <div>
+            <div class="s4__metric-num">450<em>+</em></div>
+            <div class="s4__metric-label">участников<br>в среднем</div>
+          </div>
+          <div>
+            <div class="s4__metric-num">5</div>
+            <div class="s4__metric-label">направлений<br>работы</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s4__right" data-reveal data-reveal-delay="3">
+        <div class="s4__calendar">
+          <div class="s4__cal-head">
+            <span>Октябрь · 2025</span>
+            <span>← →</span>
+          </div>
+          <div class="s4__cal-grid">
+            <div class="s4__cal-day">29</div>
+            <div class="s4__cal-day">30</div>
+            <div class="s4__cal-day">1</div>
+            <div class="s4__cal-day">2</div>
+            <div class="s4__cal-day s4__cal-day--event">3</div>
+            <div class="s4__cal-day">4</div>
+            <div class="s4__cal-day">5</div>
+            <div class="s4__cal-day">6</div>
+            <div class="s4__cal-day">7</div>
+            <div class="s4__cal-day">8</div>
+            <div class="s4__cal-day s4__cal-day--today">9</div>
+            <div class="s4__cal-day">10</div>
+            <div class="s4__cal-day s4__cal-day--event">11</div>
+            <div class="s4__cal-day">12</div>
+            <div class="s4__cal-day">13</div>
+            <div class="s4__cal-day">14</div>
+            <div class="s4__cal-day">15</div>
+            <div class="s4__cal-day">16</div>
+            <div class="s4__cal-day">17</div>
+            <div class="s4__cal-day s4__cal-day--event">18</div>
+            <div class="s4__cal-day">19</div>
+            <div class="s4__cal-day">20</div>
+            <div class="s4__cal-day">21</div>
+            <div class="s4__cal-day">22</div>
+            <div class="s4__cal-day s4__cal-day--event">23</div>
+            <div class="s4__cal-day">24</div>
+            <div class="s4__cal-day">25</div>
+            <div class="s4__cal-day">26</div>
+          </div>
+          <div class="s4__cal-events">
+            <div class="s4__cal-event">
+              <span class="s4__cal-event-date">03 · ОКТ</span>
+              <span class="s4__cal-event-name">Неделя факультета</span>
+              <span class="s4__cal-event-tag">7 дней</span>
+            </div>
+            <div class="s4__cal-event">
+              <span class="s4__cal-event-date">11 · ОКТ</span>
+              <span class="s4__cal-event-name">Ярмарка СОФ</span>
+              <span class="s4__cal-event-tag">Главный холл</span>
+            </div>
+            <div class="s4__cal-event">
+              <span class="s4__cal-event-date">23 · ОКТ</span>
+              <span class="s4__cal-event-name">Квартирник</span>
+              <span class="s4__cal-event-tag">Зал 312</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== 5. РУБРИКИ ===================== -->
+<section class="sec s5" data-section="5">
+  <div class="sec__num">05</div>
+
+  <div class="sec__layer sec__layer--content">
+    <div class="wrap">
+      <div class="s5__head">
+        <h2 class="s5__title" data-reveal>
+          Новые <em>рубрики</em><br>в этом году
+        </h2>
+        <div class="s5__head-meta" data-reveal data-reveal-delay="1">
+          Раньше — разовые посты. Теперь — <strong>пять регулярных рубрик</strong> с понятным графиком и айдентикой каждой.
+        </div>
+      </div>
+
+      <div class="s5__cards">
+        <div class="s5__card" data-reveal data-reveal-delay="1">
+          <div class="s5__card-num"><span>R/01</span><span>↗</span></div>
+          <div>
+            <div class="s5__card-name">Звёзды <em>факультета</em></div>
+            <div class="s5__card-desc">Рассказываем про студентов факультета и их достижения. Кто, где, в чём преуспел — чтобы все знали своих.</div>
+          </div>
+          <div class="s5__card-meta">2× в месяц</div>
+        </div>
+        <div class="s5__card" data-reveal data-reveal-delay="2">
+          <div class="s5__card-num"><span>R/02</span><span>↗</span></div>
+          <div>
+            <div class="s5__card-name">Шаг <em>в науку</em></div>
+            <div class="s5__card-desc">Конференции, конкурсы, олимпиады, в которых студенты могут принять участие уже сейчас. Сроки, требования, призы.</div>
+          </div>
+          <div class="s5__card-meta">по событиям</div>
+        </div>
+        <div class="s5__card" data-reveal data-reveal-delay="3">
+          <div class="s5__card-num"><span>R/03</span><span>↗</span></div>
+          <div>
+            <div class="s5__card-name">СНОва <em>на кафедру</em></div>
+            <div class="s5__card-desc">Про студенческие научные общества на кафедрах. Берём интервью у преподавателей, которые занимаются научкой со студентами.</div>
+          </div>
+          <div class="s5__card-meta">1× в месяц</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== 6. РИЛСЫ ===================== -->
+<section class="sec s6" data-section="6">
+  <div class="sec__num">06</div>
+
+  <div class="sec__layer" data-speed="0.4">
+    <div class="s6__hashtags">
+      <span class="s6__hashtag">#софА</span>
+      <span class="s6__hashtag">#нашфакультет</span>
+      <span class="s6__hashtag">#учебныебудни</span>
+      <span class="s6__hashtag">#саночкигдеоркестр</span>
+      <span class="s6__hashtag">#первыйкурс</span>
+    </div>
+  </div>
+
+  <div class="sec__layer sec__layer--content">
+    <div class="wrap">
+      <div class="s6__left">
+        <div class="tag" data-reveal>06 — ВЕРТИКАЛЬ</div>
+        <h2 class="s6__title" data-reveal data-reveal-delay="1">
+          Рил<em>сы</em>
+        </h2>
+        <p class="s6__lede" data-reveal data-reveal-delay="2">
+          <strong>3 ролика в месяц.</strong> Будни, мемы, события, лайфхаки. Снимаем коротко, монтируем быстро, выкатываем без согласований по 5 кругам.
+        </p>
+        <div class="s6__stats" data-reveal data-reveal-delay="3">
+          <div>
+            <div class="s6__stat-num">30<em style="font-family: var(--serif); font-style: italic;">+</em></div>
+            <div class="s6__stat-label">реакций<br>на ролик</div>
+          </div>
+          <div>
+            <div class="s6__stat-num">3×</div>
+            <div class="s6__stat-label">ролика<br>в месяц</div>
+          </div>
+          <div>
+            <div class="s6__stat-num">4</div>
+            <div class="s6__stat-label">человека<br>в команде</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s6__right" data-reveal data-reveal-delay="2">
+        <div class="s6__phones">
+          <div class="s6__phone s6__phone--1">
+            <div class="s6__phone-notch"></div>
+            <div class="s6__phone-content">
+              <div class="s6__phone-tag">@sof.a · 2 дня назад</div>
+              <div class="s6__phone-text">Когда в столовой остался один компот</div>
+              <div class="s6__phone-stats">
+                <span class="s6__phone-stat">♥ 3.2k</span>
+                <span class="s6__phone-stat">▷ 412</span>
+              </div>
+            </div>
+          </div>
+          <div class="s6__phone s6__phone--2">
+            <div class="s6__phone-notch"></div>
+            <div class="s6__phone-content">
+              <div class="s6__phone-tag">@sof.a · сегодня</div>
+              <div class="s6__phone-text">Один день из жизни старосты</div>
+              <div class="s6__phone-stats">
+                <span class="s6__phone-stat">♥ 8.1k</span>
+                <span class="s6__phone-stat">▷ 1.2k</span>
+              </div>
+            </div>
+          </div>
+          <div class="s6__phone s6__phone--3">
+            <div class="s6__phone-notch"></div>
+            <div class="s6__phone-content">
+              <div class="s6__phone-tag">@sof.a · 5 дней назад</div>
+              <div class="s6__phone-text">Backstage с Хэллоуина</div>
+              <div class="s6__phone-stats">
+                <span class="s6__phone-stat">♥ 5.4k</span>
+                <span class="s6__phone-stat">▷ 680</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== 7. НОВЫЕ ДОЛЖНОСТИ ===================== -->
+<section class="sec s7" data-section="7">
+  <div class="sec__num">07</div>
+
+  <div class="sec__layer sec__layer--content">
+    <div class="wrap">
+      <div class="s7__head">
+        <h2 class="s7__title" data-reveal>
+          Новые <em>должности</em>
+        </h2>
+        <div class="s7__head-text" data-reveal data-reveal-delay="1">
+          В этом году к привычным ролям добавляем <strong>четыре новых направления</strong> — по итогам разбора прошлого сезона.
+        </div>
+      </div>
+
+      <div class="s7__roles">
+        <div class="s7__role" data-reveal data-reveal-delay="1">
+          <svg class="s7__role-icon" viewBox="0 0 56 56">
+            <circle cx="20" cy="20" r="6"/>
+            <circle cx="38" cy="20" r="6"/>
+            <path d="M8 46 C8 38, 14 34, 20 34 C26 34, 32 38, 32 46"/>
+            <path d="M26 46 C26 38, 32 34, 38 34 C44 34, 50 38, 50 46"/>
+          </svg>
+          <div class="s7__role-num">P/01</div>
+          <div class="s7__role-name">Замы <em>у каждого</em> руководителя</div>
+          <div class="s7__role-desc">У каждой команды теперь два уровня. Если основной не на связи — есть кому подхватить.</div>
+          <div class="s7__role-tag">DEPUTIES</div>
+        </div>
+        <div class="s7__role" data-reveal data-reveal-delay="2">
+          <svg class="s7__role-icon" viewBox="0 0 56 56">
+            <rect x="14" y="10" width="28" height="36" rx="3"/>
+            <circle cx="28" cy="30" r="6"/>
+            <path d="M22 16 L34 16"/>
+            <path d="M28 30 L28 22"/>
+          </svg>
+          <div class="s7__role-num">P/02</div>
+          <div class="s7__role-name">Рилс‑<em>мейкер</em></div>
+          <div class="s7__role-desc">Снимает, монтирует, выкатывает. Свой глаз и своя голова — без согласования каждой склейки.</div>
+          <div class="s7__role-tag">REELS</div>
+        </div>
+        <div class="s7__role" data-reveal data-reveal-delay="3">
+          <svg class="s7__role-icon" viewBox="0 0 56 56">
+            <circle cx="28" cy="28" r="14"/>
+            <path d="M14 28 L42 28 M28 14 L28 42 M18 18 L38 38 M38 18 L18 38"/>
+          </svg>
+          <div class="s7__role-num">P/03</div>
+          <div class="s7__role-name">Спорт‑<em>менеджер</em></div>
+          <div class="s7__role-desc">Турниры, сборные, секции, кубки. Спорт перестаёт быть «само собой» и становится отдельным направлением.</div>
+          <div class="s7__role-tag">SPORT</div>
+        </div>
+        <div class="s7__role" data-reveal data-reveal-delay="4">
+          <svg class="s7__role-icon" viewBox="0 0 56 56">
+            <path d="M28 8 L8 22 L28 36 L48 22 Z"/>
+            <path d="M8 34 L28 48 L48 34"/>
+            <path d="M8 28 L28 42 L48 28"/>
+          </svg>
+          <div class="s7__role-num">P/04</div>
+          <div class="s7__role-name">Координатор <em>СНО</em></div>
+          <div class="s7__role-desc">Связь с научными обществами кафедр. Конференции, конкурсы, публикации — без потерь по дороге.</div>
+          <div class="s7__role-tag">SCIENCE</div>
+        </div>
+        <div class="s7__role" data-reveal data-reveal-delay="5">
+          <svg class="s7__role-icon" viewBox="0 0 56 56">
+            <rect x="12" y="12" width="32" height="32"/>
+            <circle cx="22" cy="22" r="3"/>
+            <path d="M12 44 L22 32 L30 38 L44 22"/>
+            <path d="M28 6 L28 12 M28 44 L28 50"/>
+          </svg>
+          <div class="s7__role-num">P/05</div>
+          <div class="s7__role-name">Координатор <em>творчества</em></div>
+          <div class="s7__role-desc">Театр, музыка, танцы, выставки. Если у кого-то есть идея — у него есть точка контакта.</div>
+          <div class="s7__role-tag">CULTURE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== 8. ЦЕЛИ ===================== -->
+<section class="sec s9" data-section="8">
+  <div class="sec__num">08</div>
+
+  <div class="sec__layer sec__layer--content">
+    <div class="wrap">
+      <div class="s9__left">
+        <div class="tag" data-reveal>08 — ДО СЕНТЯБРЯ</div>
+        <h2 class="s9__title" data-reveal data-reveal-delay="1">
+          Общие<br><em>цели</em>
+        </h2>
+        <p class="s9__lede" data-reveal data-reveal-delay="2">
+          Не план «на отвяжись», а пять конкретных вещей, по которым в сентябре можно будет сказать <em>«сделали»</em> или <em>«не сделали»</em>.
+        </p>
+      </div>
+
+      <div class="s9__goals" data-reveal data-reveal-delay="3">
+        <div class="s9__goal">
+          <span class="s9__goal-num">G/01</span>
+          <span class="s9__goal-name">Собрать <em>список нужного инвентаря</em> для актива и мероприятий</span>
+          <span class="s9__goal-deadline">До мая</span>
+        </div>
+        <div class="s9__goal">
+          <span class="s9__goal-num">G/02</span>
+          <span class="s9__goal-name">Провести <em>пару мероприятий</em> совместно с другими СОФами</span>
+          <span class="s9__goal-deadline">До сентября</span>
+        </div>
+        <div class="s9__goal">
+          <span class="s9__goal-num">G/03</span>
+          <span class="s9__goal-name">Ввести <em>изменения в медиа</em> — рубрики, рилсы, форматы</span>
+          <span class="s9__goal-deadline">До сентября</span>
+        </div>
+        <div class="s9__goal">
+          <span class="s9__goal-num">G/04</span>
+          <span class="s9__goal-name">Запустить <em>активную работу</em> кураторов с потоком</span>
+          <span class="s9__goal-deadline">До сентября</span>
+        </div>
+        <div class="s9__goal">
+          <span class="s9__goal-num">G/05</span>
+          <span class="s9__goal-name">Пробовать <em>вовлекать преподавателей</em> в события и контент</span>
+          <span class="s9__goal-deadline">До сентября</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===================== 9. FINALE ===================== -->
+<section class="sec s10" data-section="9">
+  <div class="sec__num">09</div>
+
+  <div class="s10__bg">
+    <div class="s10__rays" data-speed="0.15"></div>
+    <div class="s10__sun" data-speed="0.4"></div>
+  </div>
+
+  <div class="s10__corner s10__corner--tl">09 / 09</div>
+  <div class="s10__corner s10__corner--tr">КОНЕЦ — ДА · НАЧАЛО — ДА</div>
+  <div class="s10__corner s10__corner--bl">СОФ · ФАКУЛЬТЕТ А</div>
+  <div class="s10__corner s10__corner--br">2025 / 26</div>
+
+  <div class="wrap">
+    <div class="s10__tag" data-reveal>А ТЕПЕРЬ — РАБОТА</div>
+    <h2 class="s10__title" data-reveal data-reveal-delay="1">
+      По<em>е</em>хали
+    </h2>
+    <p class="s10__sub" data-reveal data-reveal-delay="2">
+      Все знают свою роль. Все знают свои цифры. Дальше — события, ролики, рубрики и факультет, который не стыдно показать.
+    </p>
+    <div class="s10__credits" data-reveal data-reveal-delay="3">
+      <span>Кураторы</span>
+      <span class="s10__credits-dot"></span>
+      <span>Старосты</span>
+      <span class="s10__credits-dot"></span>
+      <span>Медийщики</span>
+      <span class="s10__credits-dot"></span>
+      <span>Организаторы</span>
+    </div>
+  </div>
+</section>
+
+
+<script>
+(() => {
+  // PARALLAX
+  const parallaxEls = document.querySelectorAll('[data-speed]');
+  let scrollY = window.scrollY;
+  let ticking = false;
+  const vh = () => window.innerHeight;
+
+  function updateParallax() {
+    parallaxEls.forEach(el => {
+      const sec = el.closest('.sec');
+      if (!sec) return;
+      const rect = sec.getBoundingClientRect();
+      const center = rect.top + rect.height / 2;
+      const offset = center - vh() / 2;
+      const speed = parseFloat(el.dataset.speed);
+      const y = -offset * speed;
+      el.style.transform = `translate3d(0, ${y.toFixed(2)}px, 0)`;
+    });
+    ticking = false;
+  }
+
+  function onScroll() {
+    scrollY = window.scrollY;
+    if (!ticking) {
+      requestAnimationFrame(updateParallax);
+      ticking = true;
+    }
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', updateParallax);
+  updateParallax();
+
+  // PROGRESS BAR
+  const progress = document.getElementById('progress');
+  function updateProgress() {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const p = Math.min(100, (window.scrollY / max) * 100);
+    progress.style.width = p + '%';
+  }
+  window.addEventListener('scroll', updateProgress, { passive: true });
+  updateProgress();
+
+  // SECTION INDICATOR
+  const indicator = document.getElementById('indicatorNum');
+  const sections = document.querySelectorAll('.sec');
+  const ioSec = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && e.intersectionRatio > 0.45) {
+        const num = String(e.target.dataset.section).padStart(2, '0');
+        indicator.textContent = num;
+      }
+    });
+  }, { threshold: [0.45, 0.6] });
+  sections.forEach(s => ioSec.observe(s));
+
+  // SCROLL HINT HIDE
+  const scrollhint = document.getElementById('scrollhint');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > vh() * 0.4) scrollhint.classList.add('hide');
+    else scrollhint.classList.remove('hide');
+  }, { passive: true });
+
+  // REVEAL
+  const ioReveal = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+      }
+    });
+  }, { threshold: 0.18 });
+  document.querySelectorAll('[data-reveal]').forEach(el => ioReveal.observe(el));
+
+  // SECTION 8 BARS
+  const ioBars = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.s8__bar').forEach(b => ioBars.observe(b));
+
+  // SECTION 10 STRIKE
+  const ioStrike = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('in');
+    });
+  }, { threshold: 0.4 });
+  document.querySelectorAll('.s10').forEach(s => ioStrike.observe(s));
+})();
+</script>
+
+</body>
+</html>
